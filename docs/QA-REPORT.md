@@ -12,8 +12,8 @@ compileSdk 36, minSdk 26, targetSdk 35.
 | Сборка `assembleDebug` | SUCCESS |
 | Сборка `assembleRelease` (lintVitalRelease) | SUCCESS |
 | Автотесты `testDebugUnitTest` | **83 теста, 0 failures, 0 errors** (7 тест-классов) |
-| Release APK | `dist/vidno-calendar-1.0.0.apk`, 8 530 916 байт |
-| SHA-256 APK | `536fa38a5c012e2ca2cd8880cff19d8da74ad940797945cad89ccc94cd50a354` |
+| Release APK | `dist/vidno-calendar-1.0.0.apk`, 8 530 920 байт |
+| SHA-256 APK | `1a2eff3ce0bdb91aa91fce7192144e20c6062cd4f6325ab2a160a889fa611265` |
 | Подпись | `apksigner verify`: **Verifies**, APK Signature Scheme v2; 1 signer, DN `CN=Vidno, O=Vidno Android, C=RU`, RSA 3072 |
 | Выравнивание | `zipalign -c -P 16 -v 4`: Verification successful |
 | Манифест | `aapt2`: label **BSplan**, versionName 1.0.0, minSdk 26, targetSdk 35; permissions только `READ_CALENDAR`, `WRITE_CALENDAR` (+ системный dynamic receiver permission); `INTERNET` отсутствует; receiver `VidnoWidgetProvider` с `APPWIDGET_UPDATE` и meta-data, `DateChangeReceiver` с `DATE_CHANGED/TIME_SET/TIMEZONE_CHANGED` присутствуют |
@@ -89,7 +89,7 @@ APK) подтвердились. Дополнительно найдены:
 
 Устройство: **Samsung SM-S9110 (Galaxy S23)**, Android 17, One UI Home,
 подключение USB/ADB. Установлен release
-`vidno-calendar-1.0.0.apk` (SHA-256 `536fa38a…0a354`): `adb install -r` —
+`vidno-calendar-1.0.0.apk` (SHA-256 `1a2eff3c…11265`): `adb install -r` —
 `Success`, `versionName=1.0.0`, `versionCode=1`. Разрешения
 `READ_CALENDAR`/`WRITE_CALENDAR` выданы через `adb pm grant` (системный
 диалог при этом не проверялся).
