@@ -28,9 +28,10 @@ BSplan — отображаемое имя APK (пакет `ru.dsh.vidno` и ver
 
 ## Установка
 
-Скачайте подписанный [BSplan-1.0.0.apk](dist/BSplan-1.0.0.apk) и откройте файл
-на телефоне с Android 8.0+. Разрешите установку из этого источника, затем
-выдайте приложению доступ к календарю.
+Скачайте подписанный [BSplan-1.0.0.apk](dist/BSplan-1.0.0.apk) (также доступен
+в [GitHub Releases](https://github.com/mikhailkuligin/bsplan-android/releases/tag/v1.0.0))
+и откройте файл на телефоне с Android 8.0+. Разрешите установку из этого
+источника, затем выдайте приложению доступ к календарю.
 
 SHA-256: `1b0b7433cdd71c64b7d2a83175ffac6c59febaa4b9f53ed9a82c3e8ff4e35f63`
 
