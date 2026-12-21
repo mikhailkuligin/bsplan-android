@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingLeft="18dp"
+    android:paddingTop="48dp"
+    android:paddingRight="18dp"
+    android:paddingBottom="32dp">
+
+    <TextView
+        android:id="@+id/widget_empty_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/onest_bold"
+        android:includeFontPadding="false"
+        android:text="Неделя свободна"
+        android:textColor="@color/widget_ink"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/widget_empty_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:fontFamily="@font/onest_regular"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="На ближайшие семь дней событий нет."
+        android:textColor="@color/widget_muted"
+        android:textSize="11sp" />
+</LinearLayout>

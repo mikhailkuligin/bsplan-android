@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+keystore/
+*.jks
+keystore.properties
+build-*.log
+/artifacts/qa/samsung-*.png

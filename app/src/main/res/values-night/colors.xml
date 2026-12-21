@@ -1,0 +1,19 @@
+<resources>
+    <color name="vidno_bg_dark">#0C1119</color>
+    <color name="widget_bg">#0C1119</color>
+    <color name="widget_surface">#19212E</color>
+    <color name="widget_surface2">#1F2A3A</color>
+    <color name="widget_ink">#F2F5FA</color>
+    <color name="widget_ink2">#CED7E7</color>
+    <color name="widget_muted">#96A3B9</color>
+    <color name="widget_accent">#3C6EE6</color>
+    <color name="widget_accent_text">#91B2FF</color>
+    <color name="widget_accent_soft">#1E2E4B</color>
+    <color name="widget_accent_soft2">#182338</color>
+    <color name="widget_weekend">#FF8DA0</color>
+    <color name="widget_weekend_soft">#3A2630</color>
+    <color name="widget_line">#273244</color>
+    <color name="widget_line_soft">#222C3B</color>
+    <color name="widget_chip_bg">#1F2A3A</color>
+    <color name="widget_today_bg">#1A2B49</color>
+</resources>

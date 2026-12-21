@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_group_more_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fontFamily="@font/onest_semibold"
+    android:includeFontPadding="false"
+    android:paddingLeft="12dp"
+    android:paddingTop="4dp"
+    android:paddingRight="12dp"
+    android:paddingBottom="9dp"
+    android:text="и ещё 2 события — открыть в приложении"
+    android:textColor="@color/widget_accent_text"
+    android:textSize="10sp" />

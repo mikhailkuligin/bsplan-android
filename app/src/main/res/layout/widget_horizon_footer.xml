@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_horizon_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fontFamily="@font/onest_medium"
+    android:gravity="center"
+    android:includeFontPadding="false"
+    android:paddingTop="5dp"
+    android:paddingBottom="8dp"
+    android:text="Конец списка · вс, 27 декабря"
+    android:textColor="@color/widget_muted"
+    android:textSize="9.5sp" />

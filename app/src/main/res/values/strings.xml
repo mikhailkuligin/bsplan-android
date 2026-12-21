@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">BSplan</string>
+    <string name="widget_label">BSplan · Календарь</string>
+    <string name="widget_description">Календарь на 2–4 недели или список событий на 7 дней. Синхронизируется с Google Календарём.</string>
+</resources>

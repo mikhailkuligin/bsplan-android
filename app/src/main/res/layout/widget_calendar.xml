@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_calendar_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_root_bg"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingTop="10dp"
+    android:paddingRight="12dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_wordmark"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/onest_semibold"
+            android:includeFontPadding="false"
+            android:text="Календарь"
+            android:textColor="@color/widget_accent_text"
+            android:textSize="13sp" />
+
+        <ImageView
+            android:id="@+id/widget_settings"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/widget_circle_btn"
+            android:contentDescription="Настройки виджета"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_sliders"
+            android:tint="@color/widget_ink2" />
+
+        <TextView
+            android:layout_width="6dp"
+            android:layout_height="1dp" />
+
+        <ImageView
+            android:id="@+id/widget_add"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/widget_circle_accent"
+            android:contentDescription="Новое событие"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_plus"
+            android:tint="#FFFFFFFF" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_overline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/onest_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.07"
+                android:maxLines="1"
+                android:text="ДЕКАБРЬ 2026 — ЯНВАРЬ 2027"
+                android:textColor="@color/widget_accent_text"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/widget_range"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/onest_bold"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="21 дек — 10 янв"
+                android:textColor="@color/widget_ink"
+                android:textSize="23sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/widget_prev"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/widget_circle_btn"
+            android:contentDescription="Предыдущие недели"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_chevron_left"
+            android:tint="@color/widget_ink2" />
+
+        <TextView
+            android:layout_width="4dp"
+            android:layout_height="1dp" />
+
+        <ImageView
+            android:id="@+id/widget_next"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/widget_circle_btn"
+            android:contentDescription="Следующие недели"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_chevron_right"
+            android:tint="@color/widget_ink2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="22dp"
+        android:layout_marginTop="1dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_meta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/onest_medium"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="3 недели · пн–вс"
+            android:textColor="@color/widget_muted"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/widget_today"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_soft_pill"
+            android:fontFamily="@font/onest_semibold"
+            android:includeFontPadding="false"
+            android:paddingLeft="8dp"
+            android:paddingTop="3dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="3dp"
+            android:text="Сегодня"
+            android:textColor="@color/widget_accent_text"
+            android:textSize="10sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_weekend_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/widget_note_bg"
+        android:fontFamily="@font/onest_medium"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:paddingLeft="8dp"
+        android:paddingTop="5dp"
+        android:paddingRight="8dp"
+        android:paddingBottom="5dp"
+        android:text="Сегодня, сб 26 декабря, скрыт как выходной · Показать"
+        android:textColor="@color/widget_weekend"
+        android:textSize="10sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/widget_weekdays"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:layout_marginTop="5dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/widget_wd_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:text="пн" android:textColor="@color/widget_muted" android:textSize="10sp" android:fontFamily="@font/onest_semibold" />
+        <TextView android:id="@+id/widget_wd_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:text="вт" android:textColor="@color/widget_muted" android:textSize="10sp" android:fontFamily="@font/onest_semibold" />
+        <TextView android:id="@+id/widget_wd_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:text="ср" android:textColor="@color/widget_muted" android:textSize="10sp" android:fontFamily="@font/onest_semibold" />
+        <TextView android:id="@+id/widget_wd_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:text="чт" android:textColor="@color/widget_muted" android:textSize="10sp" android:fontFamily="@font/onest_semibold" />
+        <TextView android:id="@+id/widget_wd_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:text="пт" android:textColor="@color/widget_muted" android:textSize="10sp" android:fontFamily="@font/onest_semibold" />
+        <TextView android:id="@+id/widget_wd_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:text="сб" android:textColor="@color/widget_weekend" android:textSize="10sp" android:fontFamily="@font/onest_semibold" />
+        <TextView android:id="@+id/widget_wd_7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:text="вс" android:textColor="@color/widget_weekend" android:textSize="10sp" android:fontFamily="@font/onest_semibold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="3dp"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/widget_week_slot_1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/widget_week_bg" />
+
+        <FrameLayout
+            android:id="@+id/widget_week_slot_2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/widget_week_bg" />
+
+        <FrameLayout
+            android:id="@+id/widget_week_slot_3"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/widget_week_bg" />
+
+        <FrameLayout
+            android:id="@+id/widget_week_slot_4"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/widget_week_bg" />
+    </LinearLayout>
+</LinearLayout>
