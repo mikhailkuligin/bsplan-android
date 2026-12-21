@@ -6,6 +6,7 @@ data class WidgetSettings(
     val form: WidgetForm = WidgetForm.CALENDAR,
     val weeks: Int = 3,
     val hideWeekends: Boolean = false,
+    val upcomingWeeks: Int = 1,
     val anchorMondayEpochDay: Long? = null,
 )
 

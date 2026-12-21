@@ -94,7 +94,7 @@ object WidgetRenderer {
                 }
                 WidgetForm.UPCOMING -> {
                     val today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
-                    val end = DateRules.upcomingEnd(today)
+                    val end = DateRules.upcomingEnd(today, settings.upcomingWeeks)
                     val events = repository.loadEvents(
                         DateRules.startOfDayMillis(today, zone),
                         DateRules.endOfDayExclusiveMillis(end, zone),
@@ -329,13 +329,15 @@ object WidgetRenderer {
         widgetHeightDp: Int = 700,
     ): RemoteViews {
         val today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
-        val end = DateRules.upcomingEnd(today)
-        val upcoming = DateRules.upcomingEvents(events, today, nowMillis, zone)
+        val upcomingWeeks = DateRules.normalizeUpcomingWeeks(settings.upcomingWeeks)
+        val end = DateRules.upcomingEnd(today, upcomingWeeks)
+        val upcoming = DateRules.upcomingEvents(events, today, nowMillis, zone, upcomingWeeks)
         val byDate = DateRules.eventsByDate(upcoming, zone, today, end)
         val colors = WidgetColors(context)
         val rv = RemoteViews(context.packageName, R.layout.widget_agenda)
 
-        rv.setTextViewText(R.id.widget_agenda_meta, DateRules.formatUpcomingMeta(today, upcoming.size))
+        rv.setTextViewText(R.id.widget_overline, DateRules.upcomingOverline(upcomingWeeks))
+        rv.setTextViewText(R.id.widget_agenda_meta, DateRules.formatUpcomingMeta(today, upcoming.size, upcomingWeeks))
         rv.setOnClickPendingIntent(R.id.widget_settings, openAppPendingIntent(context, widgetId, 1) {
             putExtra(MainActivity.EXTRA_OPEN_SETTINGS, true)
         })
@@ -384,6 +386,7 @@ object WidgetRenderer {
         rv.removeAllViews(R.id.widget_agenda_list)
         if (upcoming.isEmpty()) {
             val empty = RemoteViews(context.packageName, R.layout.widget_agenda_empty)
+            empty.setTextViewText(R.id.widget_empty_title, DateRules.upcomingEmptyTitle(upcomingWeeks))
             empty.setTextViewText(
                 R.id.widget_empty_text,
                 "На ${DateRules.formatRangeShort(today, end)} событий нет.\nХорошее время, чтобы отдохнуть или добавить планы.",
@@ -398,7 +401,7 @@ object WidgetRenderer {
         val eventBudget = (listHeight - 26f).coerceAtLeast(54f)
         var used = 0f
         val shownOccurrences = HashSet<Pair<Long, Long>>()
-        for (offset in 0..6) {
+        for (offset in 0 until upcomingWeeks * 7) {
             val date = today.plusDays(offset.toLong())
             val dayEvents = byDate[date].orEmpty()
             if (dayEvents.isEmpty()) continue

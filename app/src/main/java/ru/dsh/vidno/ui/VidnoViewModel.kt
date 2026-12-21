@@ -151,7 +151,7 @@ class VidnoViewModel(
             endInclusive = s.anchor.plusDays(s.settings.weeks * 7L - 1)
         } else {
             start = s.today
-            endInclusive = DateRules.upcomingEnd(s.today)
+            endInclusive = DateRules.upcomingEnd(s.today, s.settings.upcomingWeeks)
         }
         return DateRules.startOfDayMillis(start, s.zone) to
             DateRules.endOfDayExclusiveMillis(endInclusive, s.zone)
@@ -340,6 +340,10 @@ class VidnoViewModel(
 
     fun showWeekends() {
         settingsStore.update { it.copy(hideWeekends = false) }
+    }
+
+    fun setUpcomingWeeks(weeks: Int) {
+        settingsStore.update { it.copy(upcomingWeeks = DateRules.normalizeUpcomingWeeks(weeks)) }
     }
 
     fun resetSettings() {

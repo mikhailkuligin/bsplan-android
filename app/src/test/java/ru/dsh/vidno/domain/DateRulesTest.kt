@@ -288,4 +288,25 @@ class DateRulesTest {
         assertEquals(trip.location, draft.location)
         assertEquals(trip.description, draft.description)
     }
+
+    @Test
+    fun upcomingHorizonCanBeOneTwoOrThreeWeeks() {
+        val events = Fixtures.events()
+        assertEquals(LocalDate.parse("2026-12-27"), DateRules.upcomingEnd(Fixtures.today, 1))
+        assertEquals(LocalDate.parse("2027-01-03"), DateRules.upcomingEnd(Fixtures.today, 2))
+        assertEquals(LocalDate.parse("2027-01-10"), DateRules.upcomingEnd(Fixtures.today, 3))
+        assertEquals(12, DateRules.upcomingEvents(events, Fixtures.today, Fixtures.nowMillis(), Fixtures.MSK, 1).size)
+        assertEquals(13, DateRules.upcomingEvents(events, Fixtures.today, Fixtures.nowMillis(), Fixtures.MSK, 2).size)
+        assertEquals(16, DateRules.upcomingEvents(events, Fixtures.today, Fixtures.nowMillis(), Fixtures.MSK, 3).size)
+        assertEquals("21–27 декабря · 12 событий", DateRules.formatUpcomingMeta(Fixtures.today, 12, 1))
+        assertEquals("21 дек — 3 янв · 13 событий", DateRules.formatUpcomingMeta(Fixtures.today, 13, 2))
+        assertEquals("21 дек — 10 янв · 16 событий", DateRules.formatUpcomingMeta(Fixtures.today, 16, 3))
+        assertEquals("БЛИЖАЙШИЕ 2 НЕДЕЛИ", DateRules.upcomingOverline(2))
+        assertEquals("Две недели свободны", DateRules.upcomingEmptyTitle(2))
+        assertEquals("Три недели свободны", DateRules.upcomingEmptyTitle(3))
+        assertTrue(
+            DateRules.upcomingEvents(events, Fixtures.today, Fixtures.nowMillis(), Fixtures.MSK, 3)
+                .any { DateRules.eventDate(it, Fixtures.MSK) == LocalDate.parse("2027-01-10") },
+        )
+    }
 }

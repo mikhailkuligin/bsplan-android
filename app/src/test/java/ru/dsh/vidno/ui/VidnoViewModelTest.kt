@@ -240,6 +240,33 @@ class VidnoViewModelTest {
     }
 
     @Test
+    fun setUpcomingWeeksReloadsTheUpcomingRangeAndResets() {
+        val repo = FakeCalendarRepository()
+        val vm = newVm(repo)
+        vm.setForm(WidgetForm.UPCOMING)
+        assertEquals(1, vm.state.value.settings.upcomingWeeks)
+        assertEquals(DateRules.endOfDayExclusiveMillis(LocalDate.parse("2026-12-27"), Fixtures.MSK), repo.lastEnd)
+
+        vm.setUpcomingWeeks(3)
+        assertEquals(3, vm.state.value.settings.upcomingWeeks)
+        assertEquals(DateRules.startOfDayMillis(Fixtures.today, Fixtures.MSK), repo.lastBegin)
+        assertEquals(DateRules.endOfDayExclusiveMillis(LocalDate.parse("2027-01-10"), Fixtures.MSK), repo.lastEnd)
+        assertTrue(vm.state.value.events.any { event ->
+            DateRules.eventDate(event, Fixtures.MSK) == LocalDate.parse("2027-01-10")
+        })
+
+        vm.setUpcomingWeeks(2)
+        assertEquals(2, vm.state.value.settings.upcomingWeeks)
+        assertEquals(DateRules.endOfDayExclusiveMillis(LocalDate.parse("2027-01-03"), Fixtures.MSK), repo.lastEnd)
+        vm.setUpcomingWeeks(99)
+        assertEquals(3, vm.state.value.settings.upcomingWeeks)
+
+        vm.resetSettings()
+        assertEquals(1, vm.state.value.settings.upcomingWeeks)
+        assertEquals(WidgetForm.CALENDAR, vm.state.value.settings.form)
+    }
+
+    @Test
     fun navigationMovesBySelectedNumberOfWeeksAndTodayResets() {
         val repo = FakeCalendarRepository()
         val vm = newVm(repo)

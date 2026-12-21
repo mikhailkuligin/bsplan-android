@@ -169,6 +169,7 @@ fun VidnoApp(viewModel: VidnoViewModel) {
                             onForm = viewModel::setForm,
                             onWeeks = viewModel::setWeeks,
                             onHideWeekends = viewModel::setHideWeekends,
+                            onUpcomingWeeks = viewModel::setUpcomingWeeks,
                             onReset = viewModel::resetSettings,
                             onRefresh = viewModel::reload,
                         )

@@ -36,6 +36,7 @@ class SettingsStore(context: Context) {
             .putString(KEY_FORM, WidgetForm.CALENDAR.name)
             .putInt(KEY_WEEKS, DateRules.DEFAULT_WEEKS)
             .putBoolean(KEY_HIDE_WEEKENDS, false)
+            .putInt(KEY_UPCOMING_WEEKS, DateRules.UPCOMING_DEFAULT_WEEKS)
             .remove(KEY_ANCHOR)
             .apply()
         _settings.value = read(appContext)
@@ -50,6 +51,7 @@ class SettingsStore(context: Context) {
         private const val KEY_FORM = "form"
         private const val KEY_WEEKS = "weeks"
         private const val KEY_HIDE_WEEKENDS = "hide_weekends"
+        private const val KEY_UPCOMING_WEEKS = "upcoming_weeks"
         private const val KEY_ANCHOR = "anchor_monday_epoch_day"
 
         fun prefs(context: Context): SharedPreferences =
@@ -63,8 +65,17 @@ class SettingsStore(context: Context) {
             }.getOrDefault(WidgetForm.CALENDAR)
             val weeks = DateRules.normalizeWeeks(prefs.getInt(KEY_WEEKS, DateRules.DEFAULT_WEEKS))
             val hide = prefs.getBoolean(KEY_HIDE_WEEKENDS, false)
+            val upcomingWeeks = DateRules.normalizeUpcomingWeeks(
+                prefs.getInt(KEY_UPCOMING_WEEKS, DateRules.UPCOMING_DEFAULT_WEEKS),
+            )
             val anchor = if (prefs.contains(KEY_ANCHOR)) prefs.getLong(KEY_ANCHOR, 0L) else null
-            return WidgetSettings(form = form, weeks = weeks, hideWeekends = hide, anchorMondayEpochDay = anchor)
+            return WidgetSettings(
+                form = form,
+                weeks = weeks,
+                hideWeekends = hide,
+                upcomingWeeks = upcomingWeeks,
+                anchorMondayEpochDay = anchor,
+            )
         }
 
         fun edit(context: Context, transform: (WidgetSettings) -> WidgetSettings) {
@@ -74,6 +85,7 @@ class SettingsStore(context: Context) {
                 .putString(KEY_FORM, next.form.name)
                 .putInt(KEY_WEEKS, DateRules.normalizeWeeks(next.weeks))
                 .putBoolean(KEY_HIDE_WEEKENDS, next.hideWeekends)
+                .putInt(KEY_UPCOMING_WEEKS, DateRules.normalizeUpcomingWeeks(next.upcomingWeeks))
             if (next.anchorMondayEpochDay == null) editor.remove(KEY_ANCHOR)
             else editor.putLong(KEY_ANCHOR, next.anchorMondayEpochDay)
             editor.apply()

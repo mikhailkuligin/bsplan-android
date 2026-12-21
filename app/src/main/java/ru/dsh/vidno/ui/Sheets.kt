@@ -116,6 +116,7 @@ fun SettingsSheetContent(
     onForm: (WidgetForm) -> Unit,
     onWeeks: (Int) -> Unit,
     onHideWeekends: (Boolean) -> Unit,
+    onUpcomingWeeks: (Int) -> Unit,
     onReset: () -> Unit,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
@@ -125,14 +126,15 @@ fun SettingsSheetContent(
     val isCalendar = s.form == WidgetForm.CALENDAR
     val rangeEnd = state.anchor.plusDays(s.weeks * 7L - 1)
     val subtitle = if (isCalendar) "Календарь · ${DateRules.formatRangeTitle(state.anchor, rangeEnd)}"
-    else "Список событий · 7 дней"
+    else "Список событий · ${s.upcomingWeeks} ${DateRules.weeksWord(s.upcomingWeeks)}"
     val hint = when (s.weeks) {
         2 -> "Крупнее текст и до четырёх строк названия"
         4 -> "Компактно: названия в одну строку"
         else -> "Средний размер, две строки названия"
     } + ". Если событий больше, появится «+N»."
     val resetEnabled = s.form == WidgetForm.CALENDAR &&
-        s.weeks == DateRules.DEFAULT_WEEKS && !s.hideWeekends && s.anchorMondayEpochDay == null
+        s.weeks == DateRules.DEFAULT_WEEKS && !s.hideWeekends &&
+        s.upcomingWeeks == DateRules.UPCOMING_DEFAULT_WEEKS && s.anchorMondayEpochDay == null
 
     Column(
         modifier = modifier
@@ -182,7 +184,7 @@ fun SettingsSheetContent(
                 selected = !isCalendar,
                 icon = R.drawable.ic_list,
                 title = "События",
-                note = "список на 7 дней",
+                note = "список на 1–3 недели",
                 onClick = { onForm(WidgetForm.UPCOMING) },
                 modifier = Modifier.weight(1f).testTag("form-upcoming"),
             )
@@ -299,46 +301,66 @@ fun SettingsSheetContent(
                 }
             }
         } else {
-            SectionLabel("Глубина списка", Modifier.padding(top = 15.dp, start = 2.dp, bottom = 7.dp))
-            Surface(
-                shape = VidnoShapes.form,
-                color = c.surface,
-                border = BorderStroke(1.dp, c.line),
-                modifier = Modifier.fillMaxWidth(),
+            SectionLabel("Горизонт списка", Modifier.padding(top = 15.dp, start = 2.dp, bottom = 7.dp))
+            Text(
+                text = "На сколько недель вперёд показывать события",
+                color = c.ink,
+                fontFamily = Onest,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight(650),
+                modifier = Modifier.padding(start = 2.dp, bottom = 7.dp),
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(VidnoShapes.segment)
+                    .background(c.controlTrack)
+                    .border(1.dp, c.lineSoft, VidnoShapes.segment)
+                    .padding(3.dp)
+                    .selectableGroup(),
             ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(11.dp),
-                    verticalAlignment = Alignment.Top,
-                ) {
+                for (n in 1..3) {
+                    val selected = s.upcomingWeeks == n
                     Box(
                         modifier = Modifier
-                            .size(36.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(c.accentSoft),
+                            .weight(1f)
+                            .height(40.dp)
+                            .clip(RoundedCornerShape(11.dp))
+                            .then(if (selected) Modifier.background(c.controlThumb) else Modifier)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = { onUpcomingWeeks(n) },
+                            )
+                            .testTag("upcoming-weeks-$n"),
                         contentAlignment = Alignment.Center,
                     ) {
-                        VidnoIcon(R.drawable.ic_calendar_range, tint = c.accentText, size = 20.dp)
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "7 дней — фиксированно",
-                            color = c.ink,
+                            text = "$n ${DateRules.weeksWord(n)}",
+                            color = if (selected) c.accentText else c.muted,
                             fontFamily = Onest,
-                            fontSize = 13.sp,
-                            lineHeight = 18.sp,
-                            fontWeight = FontWeight(650),
-                        )
-                        Text(
-                            text = "С текущего момента до конца седьмого дня. Так повестка остаётся обозримой и не требует настройки.",
-                            color = c.muted,
-                            fontFamily = Onest,
-                            fontSize = 10.5.sp,
-                            lineHeight = 15.5.sp,
-                            modifier = Modifier.padding(top = 3.dp),
+                            fontSize = 12.5.sp,
+                            lineHeight = 16.sp,
+                            fontWeight = FontWeight.Bold,
                         )
                     }
                 }
+            }
+            Row(
+                modifier = Modifier.padding(top = 7.dp, start = 2.dp, end = 2.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                VidnoIcon(R.drawable.ic_info, tint = c.accentText, size = 13.dp, modifier = Modifier.padding(top = 1.dp))
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    text = "С текущего момента до конца выбранного периода. Список в «Предстоящих» и виджет-повестка покажут события за этот срок.",
+                    color = c.muted,
+                    fontFamily = Onest,
+                    fontSize = 10.5.sp,
+                    lineHeight = 14.sp,
+                    fontWeight = FontWeight.Normal,
+                )
             }
             val gridNote = "${s.weeks} ${DateRules.weeksWord(s.weeks)}, ${if (s.hideWeekends) "только будни" else "пн–вс"}"
             Text(

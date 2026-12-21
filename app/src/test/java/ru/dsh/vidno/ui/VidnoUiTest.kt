@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -145,6 +146,40 @@ class VidnoUiTest {
         waitTag("calendar-screen")
         waitText("3 недели · пн–вс")
         rule.onNodeWithTag("day-2026-12-27").assertExists()
+    }
+
+    @Test
+    fun upcomingHorizonChoiceChangesListAndRail() {
+        val vm = launch()
+        waitTag("calendar-screen")
+        rule.onNodeWithContentDescription("Настройки виджета").performClick()
+        waitTag("settings-sheet")
+        rule.onNodeWithTag("form-upcoming").performClick()
+        awaitState { vm.state.value.settings.form == WidgetForm.UPCOMING }
+
+        rule.onNodeWithTag("upcoming-weeks-2").performScrollTo().performClick()
+        awaitState { vm.state.value.settings.upcomingWeeks == 2 }
+        rule.onNodeWithTag("upcoming-meta").assertTextEquals("21 дек — 3 янв · 13 событий")
+
+        rule.onNodeWithTag("upcoming-weeks-3").performScrollTo().performClick()
+        awaitState { vm.state.value.settings.upcomingWeeks == 3 }
+        rule.onNodeWithTag("upcoming-meta").assertTextEquals("21 дек — 10 янв · 16 событий")
+
+        rule.onNodeWithTag("settings-done").performScrollTo().performClick()
+        rule.waitUntil(8_000) { vm.state.value.sheet == null }
+        rule.waitForIdle()
+        waitTag("upcoming-screen")
+        rule.onNodeWithTag("upcoming-meta").assertTextEquals("21 дек — 10 янв · 16 событий")
+        rule.onNodeWithTag("rail-2027-01-10").assertExists()
+
+        rule.onNodeWithContentDescription("Настройки виджета").performClick()
+        waitTag("settings-sheet")
+        rule.onNodeWithTag("upcoming-weeks-1").performScrollTo().performClick()
+        awaitState { vm.state.value.settings.upcomingWeeks == 1 }
+        rule.onNodeWithTag("settings-done").performScrollTo().performClick()
+        rule.waitUntil(8_000) { vm.state.value.sheet == null }
+        rule.waitForIdle()
+        waitText("21–27 декабря · 12 событий")
     }
 
     @Test

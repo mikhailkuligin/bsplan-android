@@ -42,9 +42,13 @@ object DateRules {
     const val DEFAULT_WEEKS = 3
     const val MIN_WEEKS = 2
     const val MAX_WEEKS = 4
+    const val UPCOMING_DEFAULT_WEEKS = 1
+    const val UPCOMING_MIN_WEEKS = 1
+    const val UPCOMING_MAX_WEEKS = 3
     const val HORIZON_DAYS = 7L
 
     fun normalizeWeeks(value: Int): Int = value.coerceIn(MIN_WEEKS, MAX_WEEKS)
+    fun normalizeUpcomingWeeks(value: Int): Int = value.coerceIn(UPCOMING_MIN_WEEKS, UPCOMING_MAX_WEEKS)
 
     fun mondayOf(date: LocalDate): LocalDate =
         date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
@@ -143,8 +147,22 @@ object DateRules {
         else -> weekdayFull(date.dayOfWeek)
     }
 
-    fun formatUpcomingMeta(today: LocalDate, count: Int): String =
-        "${formatRangeShort(today, upcomingEnd(today))} · ${eventsCountLabel(count)}"
+    fun formatUpcomingMeta(today: LocalDate, count: Int, weeks: Int = UPCOMING_DEFAULT_WEEKS): String =
+        "${formatRangeShort(today, upcomingEnd(today, weeks))} · ${eventsCountLabel(count)}"
+
+    fun upcomingOverline(weeks: Int = UPCOMING_DEFAULT_WEEKS): String =
+        when (normalizeUpcomingWeeks(weeks)) {
+            1 -> "БЛИЖАЙШАЯ НЕДЕЛЯ"
+            2 -> "БЛИЖАЙШИЕ 2 НЕДЕЛИ"
+            else -> "БЛИЖАЙШИЕ 3 НЕДЕЛИ"
+        }
+
+    fun upcomingEmptyTitle(weeks: Int = UPCOMING_DEFAULT_WEEKS): String =
+        when (normalizeUpcomingWeeks(weeks)) {
+            1 -> "Неделя свободна"
+            2 -> "Две недели свободны"
+            else -> "Три недели свободны"
+        }
 
     fun dayAriaLabel(date: LocalDate, eventCount: Int): String {
         val countText = if (eventCount == 0) "событий нет" else eventsCountLabel(eventCount)
@@ -152,7 +170,8 @@ object DateRules {
             "Открыть список дел на день."
     }
 
-    fun upcomingEnd(today: LocalDate): LocalDate = today.plusDays(HORIZON_DAYS - 1)
+    fun upcomingEnd(today: LocalDate, weeks: Int = UPCOMING_DEFAULT_WEEKS): LocalDate =
+        today.plusDays(normalizeUpcomingWeeks(weeks) * 7L - 1)
 
     /**
      * All-day events are stored at UTC midnight by CalendarContract. Timed
@@ -236,8 +255,9 @@ object DateRules {
         today: LocalDate,
         nowMillis: Long,
         zone: ZoneId,
+        weeks: Int = UPCOMING_DEFAULT_WEEKS,
     ): List<CalendarEvent> {
-        val end = upcomingEnd(today)
+        val end = upcomingEnd(today, weeks)
         val horizonEndExclusive = endOfDayExclusiveMillis(end, zone)
         val filtered = events.filter { event ->
             if (event.allDay) {

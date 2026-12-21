@@ -4,8 +4,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -21,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -78,21 +81,24 @@ fun UpcomingScreen(
 ) {
     val c = vidnoColors()
     val today = state.today
-    val horizonEnd = DateRules.upcomingEnd(today)
-    val upcoming = remember(state.events, state.today, state.nowMillis, state.zone) {
-        DateRules.upcomingEvents(state.events, state.today, state.nowMillis, state.zone)
+    val upcomingWeeks = DateRules.normalizeUpcomingWeeks(state.settings.upcomingWeeks)
+    val horizonEnd = DateRules.upcomingEnd(today, upcomingWeeks)
+    val upcoming = remember(state.events, state.today, state.nowMillis, state.zone, upcomingWeeks) {
+        DateRules.upcomingEvents(state.events, state.today, state.nowMillis, state.zone, upcomingWeeks)
     }
     val byDate = remember(upcoming, state.today, state.zone) {
         DateRules.eventsByDate(upcoming, state.zone, state.today, horizonEnd)
     }
-    val horizonDates = remember(today) { (0..6).map { today.plusDays(it.toLong()) } }
+    val horizonDates = remember(today, upcomingWeeks) {
+        (0 until upcomingWeeks * 7).map { today.plusDays(it.toLong()) }
+    }
     val dayGroups = remember(byDate, today) {
         horizonDates.map { date -> UpcomingDay(date, byDate[date].orEmpty()) }
             .filter { it.events.isNotEmpty() }
     }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    var currentRailDate by remember(today, state.settings.form) {
+    var currentRailDate by remember(today, state.settings.form, upcomingWeeks) {
         mutableStateOf(dayGroups.firstOrNull()?.date ?: today)
     }
 
@@ -107,13 +113,15 @@ fun UpcomingScreen(
     Column(modifier = modifier.fillMaxSize().testTag("upcoming-screen")) {
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 2.dp)) {
             Topline(
-                showSettingsDot = state.settings.weeks != DateRules.DEFAULT_WEEKS || state.settings.hideWeekends,
+                showSettingsDot = state.settings.weeks != DateRules.DEFAULT_WEEKS ||
+                    state.settings.hideWeekends ||
+                    state.settings.upcomingWeeks != DateRules.UPCOMING_DEFAULT_WEEKS,
                 onSettings = onSettings,
                 onAdd = onAdd,
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "БЛИЖАЙШАЯ НЕДЕЛЯ",
+                text = DateRules.upcomingOverline(upcomingWeeks),
                 style = VidnoText.overline,
                 color = c.accentText,
             )
@@ -124,7 +132,7 @@ fun UpcomingScreen(
                 modifier = Modifier.testTag("up-title"),
             )
             Text(
-                text = DateRules.formatUpcomingMeta(today, upcoming.size),
+                text = DateRules.formatUpcomingMeta(today, upcoming.size, upcomingWeeks),
                 style = VidnoText.meta,
                 color = c.muted,
                 modifier = Modifier.padding(top = 3.dp).testTag("upcoming-meta"),
@@ -148,6 +156,7 @@ fun UpcomingScreen(
         if (dayGroups.isEmpty()) {
             EmptyUpcoming(
                 today = today,
+                weeks = upcomingWeeks,
                 onAdd = onAdd,
                 modifier = Modifier.fillMaxWidth().weight(1f).testTag("empty-upcoming"),
             )
@@ -179,8 +188,16 @@ private fun DayRail(
     modifier: Modifier = Modifier,
 ) {
     val c = vidnoColors()
-    Row(modifier = modifier.testTag("day-rail")) {
-        dates.forEach { date ->
+    BoxWithConstraints(modifier = modifier) {
+        val cellWidth = maxWidth / 7
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight()
+                .horizontalScroll(rememberScrollState())
+                .testTag("day-rail"),
+        ) {
+            dates.forEach { date ->
             val isToday = date == today
             val isViewing = date == current
             val isWeekend = date.dayOfWeek.value >= 6
@@ -206,7 +223,7 @@ private fun DayRail(
             val countPart = if (count > 0) DateRules.eventsCountLabel(count) else "событий нет"
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .width(cellWidth)
                     .fillMaxHeight()
                     .clip(VidnoShapes.rail)
                     .background(bg)
@@ -251,6 +268,7 @@ private fun DayRail(
                     )
                 }
             }
+        }
         }
     }
 }
@@ -407,11 +425,12 @@ private fun HorizonEnd(end: LocalDate) {
 @Composable
 private fun EmptyUpcoming(
     today: LocalDate,
+    weeks: Int,
     onAdd: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val c = vidnoColors()
-    val end = DateRules.upcomingEnd(today)
+    val end = DateRules.upcomingEnd(today, weeks)
     Column(
         modifier = modifier.padding(horizontal = 26.dp).padding(bottom = 30.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -445,7 +464,7 @@ private fun EmptyUpcoming(
         }
         Spacer(Modifier.height(17.dp))
         Text(
-            text = "Неделя свободна",
+            text = DateRules.upcomingEmptyTitle(weeks),
             color = c.ink,
             fontFamily = Onest,
             fontSize = 22.sp,

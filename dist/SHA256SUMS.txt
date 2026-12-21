@@ -1,2 +1,2 @@
-1b0b7433cdd71c64b7d2a83175ffac6c59febaa4b9f53ed9a82c3e8ff4e35f63  vidno-calendar-1.0.0.apk
-1b0b7433cdd71c64b7d2a83175ffac6c59febaa4b9f53ed9a82c3e8ff4e35f63  BSplan-1.0.0.apk
+536fa38a5c012e2ca2cd8880cff19d8da74ad940797945cad89ccc94cd50a354  vidno-calendar-1.0.0.apk
+536fa38a5c012e2ca2cd8880cff19d8da74ad940797945cad89ccc94cd50a354  BSplan-1.0.0.apk

@@ -193,6 +193,50 @@ class WidgetRendererTest {
     }
 
     @Test
+    fun agendaUsesTheSelectedUpcomingHorizon() {
+        val twoWeeks = apply(
+            WidgetRenderer.buildAgendaRemoteViews(
+                context, 1, Fixtures.nowMillis(), Fixtures.MSK,
+                default.copy(form = WidgetFormForTest.UPCOMING, upcomingWeeks = 2), events,
+                widgetHeightDp = 3000,
+            ),
+        )
+        assertEquals(
+            "21 дек — 3 янв · 13 событий",
+            (twoWeeks.byIdOrThrow(R.id.widget_agenda_meta) as TextView).text.toString(),
+        )
+        assertEquals("БЛИЖАЙШИЕ 2 НЕДЕЛИ", (twoWeeks.byIdOrThrow(R.id.widget_overline) as TextView).text.toString())
+        assertTrue("Конец списка · вс, 3 января" in twoWeeks.allTexts())
+        assertEquals(7, (twoWeeks.byIdOrThrow(R.id.widget_rail) as ViewGroup).childCount)
+
+        val threeWeeks = apply(
+            WidgetRenderer.buildAgendaRemoteViews(
+                context, 1, Fixtures.nowMillis(), Fixtures.MSK,
+                default.copy(form = WidgetFormForTest.UPCOMING, upcomingWeeks = 3), events,
+                widgetHeightDp = 3000,
+            ),
+        )
+        assertEquals(
+            "21 дек — 10 янв · 16 событий",
+            (threeWeeks.byIdOrThrow(R.id.widget_agenda_meta) as TextView).text.toString(),
+        )
+        assertTrue("Конец списка · вс, 10 января" in threeWeeks.allTexts())
+        assertTrue("10 января" in threeWeeks.allTexts().joinToString(" "))
+    }
+
+    @Test
+    fun agendaEmptyTitleFollowsTheSelectedHorizon() {
+        val root = apply(
+            WidgetRenderer.buildAgendaRemoteViews(
+                context, 1, Fixtures.nowMillis(), Fixtures.MSK,
+                default.copy(form = WidgetFormForTest.UPCOMING, upcomingWeeks = 2), emptyList(),
+            ),
+        )
+        assertEquals("Две недели свободны", (root.byIdOrThrow(R.id.widget_empty_title) as TextView).text.toString())
+        assertTrue(root.allTexts().any { it.contains("21 дек — 3 янв") })
+    }
+
+    @Test
     fun messageWidgetExplainsHowToRestoreTheWidget() {
         val rv = WidgetRenderer.buildMessage(context, 1, "Откройте BSplan и разрешите доступ к Google Календарю")
         val root = apply(rv)

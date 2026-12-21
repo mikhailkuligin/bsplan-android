@@ -11,9 +11,9 @@ compileSdk 36, minSdk 26, targetSdk 35.
 |---|---|
 | Сборка `assembleDebug` | SUCCESS |
 | Сборка `assembleRelease` (lintVitalRelease) | SUCCESS |
-| Автотесты `testDebugUnitTest` | **78 тестов, 0 failures, 0 errors** (7 тест-классов) |
-| Release APK | `dist/vidno-calendar-1.0.0.apk`, 8 530 896 байт |
-| SHA-256 APK | `1b0b7433cdd71c64b7d2a83175ffac6c59febaa4b9f53ed9a82c3e8ff4e35f63` |
+| Автотесты `testDebugUnitTest` | **83 теста, 0 failures, 0 errors** (7 тест-классов) |
+| Release APK | `dist/vidno-calendar-1.0.0.apk`, 8 530 916 байт |
+| SHA-256 APK | `536fa38a5c012e2ca2cd8880cff19d8da74ad940797945cad89ccc94cd50a354` |
 | Подпись | `apksigner verify`: **Verifies**, APK Signature Scheme v2; 1 signer, DN `CN=Vidno, O=Vidno Android, C=RU`, RSA 3072 |
 | Выравнивание | `zipalign -c -P 16 -v 4`: Verification successful |
 | Манифест | `aapt2`: label **BSplan**, versionName 1.0.0, minSdk 26, targetSdk 35; permissions только `READ_CALENDAR`, `WRITE_CALENDAR` (+ системный dynamic receiver permission); `INTERNET` отсутствует; receiver `VidnoWidgetProvider` с `APPWIDGET_UPDATE` и meta-data, `DateChangeReceiver` с `DATE_CHANGED/TIME_SET/TIMEZONE_CHANGED` присутствуют |
@@ -29,14 +29,14 @@ compileSdk 36, minSdk 26, targetSdk 35.
 
 | Тест-класс | Тестов | Сбой | Что покрывает |
 |---|---:|---:|---|
-| `ru.dsh.vidno.domain.DateRulesTest` | 17 | 0 | Пн-первый, 2–4 недели, скрытие выходных, шаг якорей, плюрализация, заголовки, горизонт `сейчас…+6`, UTC-даты all-day, хронологический порядок, интервалы/длительности; многодневные all-day и ночные timed-события, наложение на день, ongoing-события; перенос timed- и многодневных all-day-событий |
-| `ru.dsh.vidno.ui.VidnoViewModelTest` | 20 | 0 | Фазы LOADING/PERMISSION/NO_GOOGLE/ERROR/READY; запросы диапазонов; настройки/сброс/якорь; add/edit/delete; перенос даты; ошибки; возврат из события/редактора к дню; внешние day/event-ссылки; выбор вхождения серии; отмена устаревшего `reload()` не показывает ошибку; смена часового пояса; read-only и повторяющиеся события защищены |
+| `ru.dsh.vidno.domain.DateRulesTest` | 18 | 0 | Пн-первый, 2–4 недели, скрытие выходных, шаг якорей, плюрализация, заголовки, горизонт `сейчас…+6`/1–3 недели, UTC-даты all-day, хронологический порядок, интервалы/длительности; многодневные all-day и ночные timed-события, наложение на день, ongoing-события; перенос timed- и многодневных all-day-событий |
+| `ru.dsh.vidno.ui.VidnoViewModelTest` | 21 | 0 | Фазы LOADING/PERMISSION/NO_GOOGLE/ERROR/READY; запросы диапазонов; настройки/сброс/якорь; add/edit/delete; перенос даты; горизонт «Предстоящих» 1–3 недели и перезагрузка диапазона; ошибки; возврат из события/редактора к дню; внешние day/event-ссылки; выбор вхождения серии; отмена устаревшего `reload()` не показывает ошибку; смена часового пояса; read-only и повторяющиеся события защищены |
 | `ru.dsh.vidno.data.GoogleCalendarRepositoryTest` | 10 | 0 | `Calendars` (фильтр, маппинг, fallback цвета), `Instances` (границы, маппинг, read-only `editable=false`), `createEvent` (поля, выбор календаря, UTC для all-day, ошибки), `updateEvent` (поля, RRULE, read-only, отсутствие события), `deleteEvent` (RRULE/одиночное) на фейковом `ContentProvider` |
-| `ru.dsh.vidno.ui.VidnoUiTest` | 13 | 0 | Реальный Compose-экран через Robolectric: календарь, настройки→«События»→сброс, шторка дня→событие→назад, создание события с валидацией и «Весь день» по умолчанию, редактирование события, удаление с подтверждением, прокрутка повестки, пустое состояние, permission/no-google переходы, стрелки и свайпы диапазона/сегодня, 4-недельный режим (28 дней) |
-| `ru.dsh.vidno.widget.WidgetRendererTest` | 14 | 0 | RemoteViews-инфляция календаря (3/2/4 недели, выходные, today-пилюля), повестка (полная/пустая/обрезанная по высоте), fallback-сообщение, capacity на минимальной высоте (0 чипов), многодневное событие в нескольких днях, корректный счётчик «Ещё N», повторное применение RemoteViews к тому же View без дублей недель |
+| `ru.dsh.vidno.ui.VidnoUiTest` | 14 | 0 | Реальный Compose-экран через Robolectric: календарь, настройки→«События»→сброс, выбор горизонта 1/2/3 недели, шторка дня→событие→назад, создание события с валидацией и «Весь день» по умолчанию, редактирование события, удаление с подтверждением, прокрутка повестки, пустое состояние, permission/no-google переходы, стрелки и свайпы диапазона/сегодня, 4-недельный режим (28 дней) |
+| `ru.dsh.vidno.widget.WidgetRendererTest` | 16 | 0 | RemoteViews-инфляция календаря (3/2/4 недели, выходные, today-пилюля), повестка (полная/пустая/обрезанная по высоте, горизонт 1–3 недели), fallback-сообщение, capacity на минимальной высоте (0 чипов), многодневное событие в нескольких днях, корректный счётчик «Ещё N», повторное применение RemoteViews к тому же View без дублей недель |
 | `ru.dsh.vidno.ui.VidnoScreenshotTest` | 2 | 0 | Native-graphics рендер [app-calendar.png](../artifacts/qa/app-calendar.png), [app-upcoming.png](../artifacts/qa/app-upcoming.png) |
 | `ru.dsh.vidno.widget.WidgetScreenshotTest` | 2 | 0 | Native-graphics рендер [widget-calendar.png](../artifacts/qa/widget-calendar.png), [widget-upcoming.png](../artifacts/qa/widget-upcoming.png) |
-| **Итого** | **78** | **0** | |
+| **Итого** | **83** | **0** | |
 
 Все тесты локальные (JVM + Robolectric 4.16.1; Compose UI-test-junit4;
 Robolectric @GraphicsMode(NATIVE)). Суммы получены из XML-отчётов, не из
@@ -81,7 +81,7 @@ APK) подтвердились. Дополнительно найдены:
 Исправлено: считаются уникальные occurrences (`id + startMillis`), которым не
 досталось строки; добавлена регрессия `agendaFooterCountsUnshownOccurrences…`.
 
-После обоих циклов и доработок: **78 тестов, 0 failures/errors**, release пересобран и
+После обоих циклов и доработок: **83 теста, 0 failures/errors**, release пересобран и
 перепроверен. Записи — в [DEFECT-LOG.md](DEFECT-LOG.md) (D-009…D-018 и
 принятые риски).
 
@@ -89,7 +89,7 @@ APK) подтвердились. Дополнительно найдены:
 
 Устройство: **Samsung SM-S9110 (Galaxy S23)**, Android 17, One UI Home,
 подключение USB/ADB. Установлен release
-`vidno-calendar-1.0.0.apk` (SHA-256 `1b0b7433…e35f63`): `adb install -r` —
+`vidno-calendar-1.0.0.apk` (SHA-256 `536fa38a…0a354`): `adb install -r` —
 `Success`, `versionName=1.0.0`, `versionCode=1`. Разрешения
 `READ_CALENDAR`/`WRITE_CALENDAR` выданы через `adb pm grant` (системный
 диалог при этом не проверялся).
@@ -170,7 +170,7 @@ APK) подтвердились. Дополнительно найдены:
 
 ## Ограничения и вывод
 
-**После циклов исправлений и регрессии 78/78 открытых блокирующих
+**После циклов исправлений и регрессии 83/83 открытых блокирующих
 дефектов нет; release candidate готов по доступным автоматическим проверкам.**
 Однако это не заменяет smoke на устройстве: ключевые внешние сценарии
 (реальный Google Календарь, системный permission-диалог, лаунчер/виджет,

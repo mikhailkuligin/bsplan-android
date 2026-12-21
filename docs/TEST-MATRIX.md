@@ -2,7 +2,7 @@
 
 Дата: 2026-12-21. Все автоматические проверки — локальные (JVM/Robolectric
 4.16.1, Robolectric native graphics). `PASS` означает, что тест пройден в
-последнем полном прогоне `testDebugUnitTest` (78 тестов, 0 сбоев).
+последнем полном прогоне `testDebugUnitTest` (83 теста, 0 сбоев).
 `GAP` — проверка не выполнена из-за недоступности устройства/эмулятора;
 это не подтверждённое соответствие.
 
@@ -15,7 +15,8 @@
 | CAL-03 | «Скрыть выходные»: 5 колонок (пн–пт), сетка всегда с понедельника; повестка не меняется | `DateRulesTest.hiddenWeekends…`; `VidnoViewModelTest.settingsChanges…`; `WidgetRendererTest.hideWeekends…` (15 ячеек); `VidnoUiTest.settingsLive…` | PASS |
 | CAL-04 | Если сегодня сб/вс скрыт — плашка «Сегодня … скрыт как выходной · Показать» | `WidgetRendererTest.hideWeekends…`; UI-компонент `WeekendNote` — в `CalendarScreen.kt`; прямого UI-теста плашки нет | PASS (логика/виджет), UI-рендер не отдельным тестом |
 | UP-01 | Горизонт `[сейчас; конец (сегодня+6)]`; завершившиеся timed скрыты, all-day сегодня, ongoing и начинающиеся сейчас, события на 7-й день остаются | `DateRulesTest.upcomingHorizon…`, `upcomingKeepsAllDayTodayOngoingEvents…`; `VidnoViewModelTest.readyState…`, `settingsChanges…` | PASS |
-| UP-02 | Рейка 7 дней с точками; переход по рейке; прокрутка; групповые заголовки; счётчики; конец списка; пустое состояние | `VidnoUiTest.upcomingScrolls…`, `emptyUpcoming…`; `WidgetRendererTest.agendaRenders…`, `agendaEmptyState…`, `agendaFits…`; [app-upcoming.png](../artifacts/qa/app-upcoming.png) | PASS |
+| UP-02 | Рейка 7–21 дня с точками (горизонтальная прокрутка); переход по рейке; прокрутка; групповые заголовки; счётчики; конец списка; пустое состояние | `VidnoUiTest.upcomingScrolls…`, `emptyUpcoming…`, `upcomingHorizonChoice…`; `WidgetRendererTest.agendaRenders…`, `agendaEmptyState…`, `agendaFits…`; [app-upcoming.png](../artifacts/qa/app-upcoming.png) | PASS |
+| UP-03 | Горизонт «Предстоящих» и виджета-повестки: выбор 1, 2 или 3 недели; диапазон запроса, даты рейки, meta, конец списка и пустое состояние меняются вместе | `DateRulesTest.upcomingHorizonCanBeOneTwoOrThreeWeeks`; `VidnoViewModelTest.setUpcomingWeeks…`; `VidnoUiTest.upcomingHorizonChoice…`; `WidgetRendererTest.agendaUsesTheSelectedUpcomingHorizon`, `agendaEmptyTitleFollows…` | PASS |
 | DAY-01 | Шторка дня: заголовок, число событий, пустой день, добавление события | `VidnoViewModelTest.eventFromDay…`; `VidnoUiTest.daySheet…`, `newEvent…` | PASS |
 | EV-01 | Шторка события: календарь, дата, время, место, заметка; возврат к дню | `VidnoUiTest.daySheetToEventDetailAndBack`; `VidnoViewModelTest.eventFromDay…` | PASS |
 | EV-02 | Повторяющиеся события помечены только для чтения; удаление серии отклоняется | `VidnoViewModelTest.deleteRecurringEvent…`; `GoogleCalendarRepositoryTest.deleteEvent…` | PASS |
@@ -26,8 +27,8 @@
 | DEL-01 | Удаление одиночного события только после подтверждения; UI закрывается; сообщение | `VidnoUiTest.deletingAnEventRequiresConfirmation`; `VidnoViewModelTest.delete…`; `GoogleCalendarRepositoryTest.deleteEvent…` | PASS |
 | GATE-01 | Без разрешений — экран запроса; после выдачи — загрузка; без Google-календарей — экран объяснения с повтором; ошибка — экран повтора | `VidnoViewModelTest.withoutPermission…`, `withoutGoogle…`, `errorState…`; `VidnoUiTest.permissionGate…`, `noGoogleGate…` | PASS (логика и Compose), системный permission-диалог не проверялся — GAP |
 | NAV-01 | Внешние переходы из виджета: шторка дня/события, настройки, новое событие; повторяющаяся серия открывает нужный экземпляр | `VidnoViewModelTest.externalDayOpens…`, `externalEventCanAddressOneOccurrence…`, `openEventFromExternal…`; PendingIntent extras в `WidgetRenderer.kt` | PASS (state), widget click на устройстве — GAP |
-| MD-01 | Многодневные all-day и ночные timed-события видны в каждом занимаемом дне (сетка, шторка дня, повестка, виджеты), ongoing не исчезает из «Предстоящих» | `DateRulesTest.multiDay…`, `overnight…`; `WidgetRendererTest.multiDayEvent…`; `UpcomingScreen`/`CalendarScreen`/`Sheets` используют `eventsByDate`/`eventsOnDate`; полный прогон 78/78 | PASS |
-| ERR-01 | Отмена предыдущего `reload()` (resume, настройки, observer) не показывает ERROR/toast и не перетирает свежие данные | `VidnoViewModelTest.cancelledReloadDoesNotTurnIntoErrorOrOverwriteNewData` (реальный IO-поток, CountDownLatch); полный прогон 78/78 | PASS |
+| MD-01 | Многодневные all-day и ночные timed-события видны в каждом занимаемом дне (сетка, шторка дня, повестка, виджеты), ongoing не исчезает из «Предстоящих» | `DateRulesTest.multiDay…`, `overnight…`; `WidgetRendererTest.multiDayEvent…`; `UpcomingScreen`/`CalendarScreen`/`Sheets` используют `eventsByDate`/`eventsOnDate`; полный прогон 83/83 | PASS |
+| ERR-01 | Отмена предыдущего `reload()` (resume, настройки, observer) не показывает ERROR/toast и не перетирает свежие данные | `VidnoViewModelTest.cancelledReloadDoesNotTurnIntoErrorOrOverwriteNewData` (реальный IO-поток, CountDownLatch); полный прогон 83/83 | PASS |
 | TZ-01 | Смена системного часового пояса подхватывается без перезапуска процесса; запросы и создание используют новую зону | `VidnoViewModelTest.timeZoneChangeIsPickedUpOnNextReload`; `GoogleCalendarRepository` без fixedZone читает `DateRules.systemZone()` | PASS (логика), системная смена пояса на устройстве — GAP |
 | RO-01 | События read-only календарей не предлагают удаление; прямое удаление отклоняется с понятной причиной | `GoogleCalendarRepositoryTest.instances…` (read-only `editable=false`); `VidnoViewModelTest.readOnlyCalendarEventCannotBeDeleted`; `EventSheetContent` не показывает кнопку | PASS |
 
@@ -60,7 +61,7 @@
 | REL-03 | APK устанавливается и запускается на реальном Samsung Galaxy S23, читает реальный Google Календарь | S23 SM-S9110, Android 17: `adb install -r` Success, version 1.0.0, запуск, 6 реальных календарей, тёмная тема; см. QA-REPORT раздел «Проверка на реальном Samsung Galaxy S23» | PASS (частично: чтение) |
 | REL-04 | Тёмная тема подтверждена; ландшафт, TalkBack, крупный шрифт | Тёмная тема — реальный S23; ландшафт/TalkBack/крупный шрифт не проверялись | PARTIAL / GAP |
 | REL-05 | Виджет размещён на главном экране One UI, отрисовывается реальными данными | S23, One UI Home: меню «Виджеты» → BSplan → «Добавить»; после D-019 и переустановки — без дублей; снимок не публикуется (личные события) | PASS (размещение/рендер); нажатия и ресайз — GAP |
-| REL-06 | Нет известных открытых дефектов уровня release-blocker | Журнал [DEFECT-LOG.md](DEFECT-LOG.md): 19 записей D-001…D-019 закрыты, P1/P2 из двух проходов независимого ревью и P1 с реального лаунчера исправлены, полный прогон 78/78; GAP и принятые P3 описаны в QA-REPORT | PASS (по доступному объёму проверок) |
+| REL-06 | Нет известных открытых дефектов уровня release-blocker | Журнал [DEFECT-LOG.md](DEFECT-LOG.md): 19 записей D-001…D-019 закрыты, P1/P2 из двух проходов независимого ревью и P1 с реального лаунчера исправлены, полный прогон 83/83; GAP и принятые P3 описаны в QA-REPORT | PASS (по доступному объёму проверок) |
 
 ## Ручной smoke перед публикацией (обязателен)
 
